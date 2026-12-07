@@ -1,5 +1,12 @@
 # Research and reporting
 
+## Applicant intake
+
+- Scope: record the named university, intake, study format, degree level, target fields, career goal and non-negotiable constraints.
+- Academic background and test scores: read the school transcript for institution, degree/major, relevant course names and grades, cumulative GPA or average, and original grading scale. Record graduation or expected graduation date. Use English test reports to capture overall and section scores when available; otherwise note pending, not taken, or claimed exemption. GRE is optional to share at intake, but missing scores can leave a published GRE requirement unresolved. Record GRE total and section scores separately if supplied.
+- Research and experience: read the CV/resume for research, projects, internships/work, publications, and competitions/awards. Capture the applicant's role, methods and outcomes when documented. Distinguish published, accepted, submitted and in-progress work; do not infer credentials from missing sections.
+- Optional SOP or personal statement: use it to clarify motivation, transitions and goals. Prefer transcript and score reports for academic facts; flag material conflicts rather than silently choosing one version. If transcript or CV is missing, separate self-reported facts from documented evidence and label the assessment preliminary.
+
 ## Inventory and scope
 
 - Default to the requested graduate level, upcoming intake, and on-campus route unless the user says otherwise. Explicitly record assumptions and the search date. Ask about an ambiguous institution or degree level if it changes coverage.

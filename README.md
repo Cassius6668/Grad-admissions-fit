@@ -2,7 +2,7 @@
 
 **One university. Your background. A shortlist you can explain.**
 
-想申一所学校，却不知道该选哪些项目？告诉 Codex 你的背景和目标院校，它会从学校官网找项目，把能申什么、匹配在哪、难度有多大分开回答。
+想申一所学校，却不知道该选哪些项目？附上成绩单和简历，告诉 Codex 你的目标院校。它会根据你的课程、成绩和经历，从学校官网筛出值得考虑的项目。
 
 **[Quick start / 快速开始](#quick-start--快速开始)** · **[Georgia Tech demo / 示例](#sample-output--示例)** · **[Scoring rubric / 评分口径](.agents/skills/grad-admissions-fit/references/rubric.md)**
 
@@ -16,15 +16,67 @@
 
 Clone or download this repository and open its root in Codex. Codex discovers the included repository-local skill. Python 3.9+ runs the scorer; a web-enabled Codex session is needed for fresh research. No API key or social-media connector is required.
 
+#### Materials / 先准备材料
+
+**完整评估必附成绩单和简历，已出分的语言考试也请附成绩报告。** 附件只放在当前 Codex 对话，不要提交到公开仓库。可遮盖姓名、学号、证件号和联系方式，保留学校、专业、课程及分数。
+
+| 类别 / Category | 提交什么 / What to provide |
+| --- | --- |
+| **硬背景 / Academic background & test scores** | 附学校成绩单，强烈建议包含**课程名称、各科成绩、累计 GPA／平均分和原始分制**。提供学校、专业、学位和毕业时间；TOEFL／IELTS 填总分和单项，已出分附报告。GRE **可选**，已考可填单项并附报告；未考、待出分或符合豁免条件请注明。<br>Attach your transcript, preferably with **course titles, individual grades, cumulative GPA or average, and original grading scale**. State your institution, major, degree and graduation date. Give English test totals and subscores and attach the score report when available. GRE is optional; include section scores if taken. Mark pending, not taken, or exempt as applicable. |
+| **软背景 / Research & experience** | 附简历（CV／résumé），在简历集中写清**科研与项目、实习与工作、论文发表、竞赛与奖项**。优先写你负责什么、用了什么方法、做出了什么结果；没有的项目可标「无」。<br>Attach a CV covering **research and projects, internships and work, publications, and competitions or awards**. Highlight your role, methods and outcomes. Say “none” where applicable. |
+| **可选补充 / Optional context** | 可附一份 SOP 或 PS，帮助模型理解申请动机、转专业逻辑和职业目标；不用于替代成绩单或简历。<br>Optionally attach one SOP or personal statement to explain motivation, a field change, or career goals. It does not replace the transcript or CV. |
+
+#### Prompt templates / 提示词模板
+
 **中文**
 
-> 用 $grad-admissions-fit 帮我筛一遍佐治亚理工的线下硕士。我是机械工程本科，GPA 3.66/4，学过微积分、线代、概率和 Python，做过仿真及图像分类项目。目标是计算建模和应用机器学习。给我项目名、申请档位和估计录取概率，并附主要官方依据。
+```text
+用 $grad-admissions-fit 评估我适合申请这所大学的哪些项目，并先阅读附件。
+
+目标院校：[学校全名，例如 Georgia Tech]
+入学季及范围：[例如 Fall 2027，线下硕士]
+目标方向及限制：[方向、职业目标；预算／学制等硬性限制，没有则写无]
+
+硬背景
+- 本科院校／专业／学位／毕业时间：[填写]
+- 累计 GPA 或平均分／原始分制：[填写，如 3.66/4.00]
+- 成绩单：[附件名]；相关课程及成绩：[填写或注明见成绩单]
+- 语言成绩：[考试、总分和单项、附件名；或未考／待出分／豁免]
+- GRE（可选）：[总分、单项、附件名；或未提供]
+
+软背景
+- 个人简历：[附件名]
+- 科研、项目、实习、论文、竞赛及奖项：[见简历；简历未覆盖的内容在此补充]
+- SOP／PS（可选）：[附件名，或无]
+
+输出：项目｜申请档位｜估计个人录取概率，并附主要官方依据。
+```
 
 **English**
 
-> Use $grad-admissions-fit to scan Georgia Tech's on-campus master's programs. I'm a mechanical engineering student with a 3.66/4.0 GPA, math and programming coursework, and projects in simulation and image classification. I want computational modeling and applied ML. Show each program, its application tier, and my estimated chance of admission, with key official sources.
+```text
+Use $grad-admissions-fit to find suitable programs at this university.
+Read the attached materials first.
 
-For a sharper answer, add your intake, original GPA scale, relevant courses and grades, test section scores, project ownership, career goals, and hard constraints. Don't put identifiable application files in a public repository.
+Target university: [full name, e.g. Georgia Tech]
+Intake and scope: [e.g. Fall 2027, on-campus master's]
+Target fields and constraints: [interests, career goals, budget or duration limits]
+
+Academic background and test scores
+- Undergraduate institution / major / degree / graduation date: [fill in]
+- Cumulative GPA or average / original grading scale: [e.g. 3.66/4.00]
+- Transcript: [filename]; relevant courses and grades: [list or refer to transcript]
+- English test: [test, total and subscores, filename; or pending / not taken / exempt]
+- GRE (optional): [total, section scores, filename; or not provided]
+
+Research and experience
+- CV / resume: [filename]
+- Research, projects, internships, publications and awards: [see CV; add omissions here]
+- SOP or personal statement (optional): [filename or none]
+
+Output: Program | Application tier | Estimated personal admission chance.
+Include the main official sources.
+```
 
 ### Sample output / 示例
 

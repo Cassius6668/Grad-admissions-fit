@@ -5,7 +5,9 @@ description: Scan one university for suitable graduate programs and show each pr
 
 # Grad Admissions Fit
 
-Run an evidence-led evaluation for **one named university**. If none is named, ask for it. If no usable applicant background is given, ask for degree/major, GPA and scale, relevant courses, tests, experiences and goals. Reuse supplied facts; ask only for missing information that would change the decision. Label unknowns and assumptions rather than imputing them.
+Run an evidence-led evaluation for **one named university**. If none is named, ask for it. For a full assessment, request the school transcript and CV/resume, plus the English test report if a score is available. GRE evidence is optional for intake, but a university may still require GRE. SOP or personal statement is optional context, not a substitute for the transcript or CV. See the [applicant intake checklist](references/workflow.md#applicant-intake).
+
+Read supplied attachments before asking for details already in them. Separate academic background and test scores from research and experience. Ask for missing decision-relevant facts; if required materials are unavailable, offer a clearly labeled preliminary assessment without treating summaries as independently verified or giving numeric odds unsupported by the record.
 
 1. Read [research and reporting rules](references/workflow.md). Confirm intake, campus and degree scope, then build the candidate inventory from the official university catalog and relevant department and interdisciplinary pages. Keep an audit of included, excluded, and unresolved programs.
 2. Verify current deadlines, eligibility, and coursework against official sources. Compare the applicant with relevant official cohort data if published. Supplement this with traceable historical cases only as context; search for negative outcomes and do not count agent advertisements as evidence.
