@@ -38,6 +38,47 @@ class ScoringTests(unittest.TestCase):
             "kind": "community", "label": "Synthetic offer post", "url": "https://example.org/post",
         }
 
+    def estimate(self, low=40, high=60):
+        self.case["sources"]["rate"] = {
+            "kind": "official-admit-rate", "label": "Synthetic rate anchor for regression only",
+            "url": "https://example.org/rate",
+        }
+        self.program["admission_estimate"] = {
+            "low": low, "high": high, "reason": "Synthetic judgment for regression only",
+            "refs": ["profile", "rate"],
+        }
+
+    def test_personal_estimate_is_optional_and_not_derived_from_fit(self):
+        self.assertIsNone(self.evaluated()["admission_probability_percent"])
+        self.make_eligible()
+        self.benchmark()
+        self.estimate()
+        result = self.evaluated()
+        self.assertEqual(result["admission_probability_percent"], {"low": 40, "high": 60})
+        self.assertEqual(result["fit"]["low"], 81.25)
+
+    def test_estimate_requires_verified_gates_and_anchor(self):
+        self.benchmark()
+        self.estimate()
+        with self.assertRaisesRegex(ValueError, "verified eligibility"):
+            self.evaluated()
+        self.make_eligible()
+        self.program["admission_estimate"]["refs"] = ["profile", "cohort"]
+        with self.assertRaisesRegex(ValueError, "official admit-rate anchor"):
+            self.evaluated()
+        self.estimate(40, 45)
+        with self.assertRaisesRegex(ValueError, "broad interval"):
+            self.evaluated()
+
+    def test_safety_needs_above_benchmark_and_supported_range(self):
+        self.make_eligible()
+        self.benchmark("above")
+        self.assertEqual(self.evaluated()["tier"], "match")
+        self.estimate(70, 85)
+        self.assertEqual(self.evaluated()["tier"], "safety")
+        self.benchmark()
+        self.assertEqual(self.evaluated()["tier"], "match")
+
     def test_demo_snapshot(self):
         programs = scorer.score(self.case)["programs"]
         self.assertEqual(

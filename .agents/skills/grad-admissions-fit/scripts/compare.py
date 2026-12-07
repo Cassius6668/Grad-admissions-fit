@@ -29,7 +29,7 @@ def evaluate_changes(previous, current):
         a, b = old_input[pid], new_input[pid]
         changes = {}
         used_sources = set()
-        for field in ("name", "gates", "axes", "benchmark"):
+        for field in ("name", "gates", "axes", "benchmark", "admission_estimate"):
             if field == "name":
                 if a[field] != b[field]:
                     changes[field] = ["display name"]
@@ -38,6 +38,8 @@ def evaluate_changes(previous, current):
                 first, second = ({r["label"]: r for r in p[field]} for p in (a, b))
             elif field == "benchmark":
                 first, second = ({"position": p[field]} for p in (a, b))
+            elif field == "admission_estimate":
+                first, second = ({"range": p[field]} if p.get(field) else {} for p in (a, b))
             else:
                 first, second = a[field], b[field]
             for key in sorted(first.keys() | second.keys()):
@@ -78,7 +80,8 @@ def comparable_record(record):
 
 
 def decision(record):
-    return {k: record[k] for k in ("eligibility", "fit", "tier", "confidence")}
+    fields = ("eligibility", "fit", "tier", "confidence", "admission_probability_percent")
+    return {k: record[k] for k in fields}
 
 
 def main(argv=None):

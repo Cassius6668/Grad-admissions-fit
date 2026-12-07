@@ -8,9 +8,9 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-VERSION = "1.0"
+VERSION = "1.1"
 WEIGHTS = {"academic": 35, "technical": 30, "curriculum": 25, "preferences": 10}
-KINDS = {"official-rule", "official-cohort", "applicant", "community"}
+KINDS = {"official-rule", "official-cohort", "official-admit-rate", "applicant", "community"}
 
 
 def require(ok, message):
@@ -38,7 +38,10 @@ def refs(record, sources, label):
 
 
 def evaluate(program, sources):
-    obj(program, "id name gates axes benchmark", "program")
+    fields = "id name gates axes benchmark"
+    if isinstance(program, dict) and "admission_estimate" in program:
+        fields += " admission_estimate"
+    obj(program, fields, "program")
     pid = program["id"]
     nonempty(pid, "program.id")
     nonempty(program["name"], f"{pid}.name")
@@ -104,10 +107,27 @@ def evaluate(program, sources):
             tier = "reach"
         confidence = "high" if quality == "detailed" and lower == upper else "moderate"
 
+    estimate = program.get("admission_estimate")
+    probability = None
+    if estimate is not None:
+        obj(estimate, "low high reason refs", f"{pid}.admission_estimate")
+        kinds = refs(estimate, sources, f"{pid}.admission_estimate")
+        low, high = estimate["low"], estimate["high"]
+        require(type(low) is int and type(high) is int and 0 < low < high < 100
+                and low % 5 == high % 5 == 0 and high - low >= 15,
+                f"{pid}: estimate needs a broad interval on 5-point percentage boundaries")
+        require(eligibility == "eligible" and pos != "unknown" and quality == "detailed",
+                f"{pid}: estimate needs verified eligibility and a detailed comparison")
+        require({"official-admit-rate", "applicant"} <= kinds and "community" not in kinds,
+                f"{pid}: estimate needs applicant evidence and an official admit-rate anchor, not community")
+        probability = {"low": low, "high": high}
+        if tier == "match" and pos == "above" and low >= 70:
+            tier = "safety"
+
     return {
         "id": pid, "name": program["name"], "eligibility": eligibility,
         "fit": {"low": lower / 4, "high": upper / 4},
-        "tier": tier, "confidence": confidence,
+        "tier": tier, "confidence": confidence, "admission_probability_percent": probability,
         "unmet_gates": sorted(k for k, v in gates.items() if v == "unmet"),
         "unknown_gates": sorted(k for k, v in gates.items() if v == "unknown"),
     }

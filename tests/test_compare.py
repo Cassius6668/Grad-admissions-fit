@@ -55,6 +55,28 @@ class SnapshotTests(unittest.TestCase):
         removed = self.new["programs"].pop()
         self.assertEqual(json.loads(self.compare().stdout)["removed_programs"], [removed["id"]])
 
+    def test_tracks_changes_to_the_estimate(self):
+        for case in (self.old, self.new):
+            case["sources"].update({
+                "cohort": {"kind": "official-cohort", "label": "Synthetic cohort",
+                           "url": "https://example.org/cohort"},
+                "rate": {"kind": "official-admit-rate", "label": "Synthetic rate",
+                         "url": "https://example.org/rate"},
+            })
+            program = case["programs"][0]
+            program["gates"][0].update(status="met", refs=["profile", "cseapply"])
+            program["benchmark"].update(position="below", quality="detailed",
+                                        refs=["profile", "cohort"])
+        self.new["programs"][0]["admission_estimate"] = {
+            "low": 20, "high": 40, "reason": "Synthetic estimate", "refs": ["profile", "rate"],
+        }
+        run = self.compare()
+        self.assertEqual(run.returncode, 0, run.stderr)
+        change = json.loads(run.stdout)["program_changes"][0]
+        self.assertEqual(change["input_fields_changed"], {"admission_estimate": ["range"]})
+        self.assertIsNone(change["before"]["admission_probability_percent"])
+        self.assertEqual(change["after"]["admission_probability_percent"], {"low": 20, "high": 40})
+
     def test_different_intakes_are_not_compared(self):
         self.new["intake"] = "Spring 2028"
         run = self.compare()
