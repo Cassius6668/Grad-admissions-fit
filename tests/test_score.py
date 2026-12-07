@@ -1,0 +1,127 @@
+import copy
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / ".agents/skills/grad-admissions-fit/scripts/score.py"
+FIXTURE = ROOT / "examples/georgia-tech.json"
+SPEC = importlib.util.spec_from_file_location("fit_scorer", SCRIPT)
+scorer = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(scorer)
+
+
+class ScoringTests(unittest.TestCase):
+    def setUp(self):
+        self.case = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        self.program = self.case["programs"][0]
+
+    def evaluated(self, index=0):
+        return scorer.evaluate(self.case["programs"][index], self.case["sources"])
+
+    def make_eligible(self):
+        self.program["gates"][0].update(status="met", refs=["profile", "cseapply"])
+
+    def benchmark(self, position="comparable", quality="detailed"):
+        self.case["sources"]["cohort"] = {
+            "kind": "official-cohort", "label": "Synthetic benchmark for regression only",
+            "url": "https://example.org/test-only",
+        }
+        self.program["benchmark"].update(position=position, quality=quality, refs=["cohort", "profile"])
+
+    def community(self):
+        self.case["sources"]["post"] = {
+            "kind": "community", "label": "Synthetic offer post", "url": "https://example.org/post",
+        }
+
+    def test_demo_snapshot(self):
+        programs = scorer.score(self.case)["programs"]
+        self.assertEqual(
+            [(x["id"], x["fit"]["low"], x["tier"]) for x in programs],
+            [("gt-cse-atlanta-cse", 81.25, "eligibility-pending"),
+             ("gt-msa-atlanta", 75, "eligibility-pending"),
+             ("gt-or-atlanta", 61.25, "eligibility-pending")],
+        )
+
+    def test_reordering_does_not_change_results(self):
+        expected = scorer.score(self.case)
+        self.case["programs"].reverse()
+        for program in self.case["programs"]:
+            program["gates"].reverse()
+            program["axes"] = dict(reversed(list(program["axes"].items())))
+        self.assertEqual(scorer.score(self.case), expected)
+
+    def test_fit_cannot_override_hard_gate(self):
+        self.program["gates"][0].update(status="unmet", refs=["profile", "cseapply"])
+        result = self.evaluated()
+        self.assertEqual(result["fit"]["low"], 81.25)
+        self.assertEqual(result["tier"], "not-eligible")
+        self.assertEqual(result["unmet_gates"], ["English proficiency"])
+
+    def test_unknown_axis_generates_interval(self):
+        self.program["axes"]["academic"]["level"] = None
+        self.assertEqual(self.evaluated()["fit"], {"low": 55, "high": 90})
+
+    def test_eligibility_does_not_imply_match(self):
+        self.make_eligible()
+        self.assertEqual(self.evaluated()["tier"], "provisional-reach")
+
+    def test_match_needs_detailed_evidence_and_readiness(self):
+        self.make_eligible()
+        self.benchmark(quality="limited")
+        self.assertEqual(self.evaluated()["tier"], "reach")
+        self.program["benchmark"]["quality"] = "detailed"
+        self.assertEqual(self.evaluated()["tier"], "match")
+        self.program["axes"]["technical"]["level"] = 1
+        self.assertEqual(self.evaluated()["tier"], "high-reach")
+
+    def test_community_cannot_set_a_rating_or_benchmark(self):
+        self.community()
+        self.benchmark()
+        self.program["benchmark"]["refs"] += ["post"]
+        with self.assertRaisesRegex(ValueError, "community"):
+            self.evaluated()
+        self.program["benchmark"]["refs"].remove("post")
+        self.program["axes"]["technical"]["refs"] += ["post"]
+        with self.assertRaisesRegex(ValueError, "community"):
+            self.evaluated()
+
+    def test_appending_unused_community_source_is_a_noop(self):
+        before = scorer.score(self.case)
+        self.community()
+        self.assertEqual(scorer.score(self.case), before)
+
+    def test_unfounded_known_claim_rejected(self):
+        self.program["benchmark"].update(position="comparable", refs=["profile", "cseapply"])
+        with self.assertRaisesRegex(ValueError, "official cohort"):
+            self.evaluated()
+        self.program["gates"][0]["status"] = "unmet"
+        with self.assertRaisesRegex(ValueError, "official rule"):
+            self.evaluated()
+
+    def test_duplicate_program_and_boolean_rating_rejected(self):
+        self.case["programs"].append(copy.deepcopy(self.program))
+        with self.assertRaisesRegex(ValueError, "duplicate program ID"):
+            scorer.score(self.case)
+        self.program["axes"]["academic"]["level"] = True
+        with self.assertRaisesRegex(ValueError, "level must"):
+            self.evaluated()
+
+    def test_cli_output_and_invalid_input(self):
+        run = subprocess.run([sys.executable, str(SCRIPT), str(FIXTURE)],
+                             text=True, capture_output=True, check=True)
+        self.assertEqual(json.loads(run.stdout), scorer.score(self.case))
+        with tempfile.TemporaryDirectory() as tmp:
+            malformed = Path(tmp) / "input.json"
+            malformed.write_text('{"a": 1, "a": 2}', encoding="utf-8")
+            run = subprocess.run([sys.executable, str(SCRIPT), str(malformed)], text=True, capture_output=True)
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("duplicate JSON key", run.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

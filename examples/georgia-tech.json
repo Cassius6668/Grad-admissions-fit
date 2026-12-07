@@ -1,0 +1,214 @@
+{
+  "university": "Georgia Institute of Technology",
+  "intake": "Fall 2027 (illustrative snapshot)",
+  "as_of": "2026-12-07",
+  "sources": {
+    "profile": {
+      "kind": "applicant",
+      "label": "Fictional mechanical engineering applicant: 3.66/4.0, calculus, linear algebra, probability, Python and C++, numerical simulation and medical-image classification projects. Goal: computational modeling and applied ML. Plans to apply before deadlines. English documentation and GRE status not supplied; no additional preference constraints."
+    },
+    "cse": {
+      "kind": "official-rule",
+      "label": "CSE study and curriculum",
+      "url": "https://www.cc.gatech.edu/degree-programs/ms-computational-science-and-engineering"
+    },
+    "cseapply": {
+      "kind": "official-rule",
+      "label": "CSE home units and application requirements",
+      "url": "https://cse.gatech.edu/cse-ms-application-requirements"
+    },
+    "analytics": {
+      "kind": "official-rule",
+      "label": "Atlanta MS Analytics application requirements and track information",
+      "url": "https://www.analytics.gatech.edu/admissions"
+    },
+    "or": {
+      "kind": "official-rule",
+      "label": "MS Operations Research admissions and program overview",
+      "url": "https://www.isye.gatech.edu/academics/masters/degrees/ms-operations-research"
+    }
+  },
+  "programs": [
+    {
+      "id": "gt-cse-atlanta-cse",
+      "name": "MS Computational Science and Engineering (CSE home unit)",
+      "gates": [
+        {
+          "label": "English proficiency",
+          "status": "unknown",
+          "reason": "Need to verify the applicant's applicable documentation and requirement.",
+          "refs": [
+            "profile"
+          ]
+        },
+        {
+          "label": "Timing",
+          "status": "met",
+          "reason": "The official February 1 home-unit deadline is still upcoming in this illustrative snapshot.",
+          "refs": [
+            "profile",
+            "cseapply"
+          ]
+        }
+      ],
+      "axes": {
+        "academic": {
+          "level": 3,
+          "reason": "Strong relevant foundations; no advanced coursework documented.",
+          "refs": [
+            "profile"
+          ]
+        },
+        "technical": {
+          "level": 3,
+          "reason": "Numerical simulation and visual modeling are relevant.",
+          "refs": [
+            "profile"
+          ]
+        },
+        "curriculum": {
+          "level": 4,
+          "reason": "Computational modeling and technical specialization support the stated goal.",
+          "refs": [
+            "profile",
+            "cse"
+          ]
+        },
+        "preferences": {
+          "level": 3,
+          "reason": "No additional preference constraints.",
+          "refs": [
+            "profile"
+          ]
+        }
+      },
+      "benchmark": {
+        "position": "unknown",
+        "quality": "none",
+        "reason": "No directly comparable official benchmark in this fixture.",
+        "refs": []
+      }
+    },
+    {
+      "id": "gt-msa-atlanta",
+      "name": "MS Analytics (Atlanta)",
+      "gates": [
+        {
+          "label": "GRE or GMAT",
+          "status": "unknown",
+          "reason": "The applicant has not confirmed this required testing.",
+          "refs": [
+            "profile",
+            "analytics"
+          ]
+        },
+        {
+          "label": "English proficiency",
+          "status": "unknown",
+          "reason": "Applicable proof of proficiency not supplied.",
+          "refs": [
+            "profile",
+            "analytics"
+          ]
+        }
+      ],
+      "axes": {
+        "academic": {
+          "level": 3,
+          "reason": "Calculus, linear algebra, probability, and programming documented.",
+          "refs": [
+            "profile"
+          ]
+        },
+        "technical": {
+          "level": 3,
+          "reason": "Applied ML project translates to computational analytics.",
+          "refs": [
+            "profile"
+          ]
+        },
+        "curriculum": {
+          "level": 3,
+          "reason": "Computational track supports applied ML, with less emphasis on simulation.",
+          "refs": [
+            "profile",
+            "analytics"
+          ]
+        },
+        "preferences": {
+          "level": 3,
+          "reason": "No additional preference constraints.",
+          "refs": [
+            "profile"
+          ]
+        }
+      },
+      "benchmark": {
+        "position": "unknown",
+        "quality": "none",
+        "reason": "No directly comparable official benchmark in this fixture.",
+        "refs": []
+      }
+    },
+    {
+      "id": "gt-or-atlanta",
+      "name": "MS Operations Research (Atlanta)",
+      "gates": [
+        {
+          "label": "GRE",
+          "status": "unknown",
+          "reason": "The applicant has not confirmed this required testing.",
+          "refs": [
+            "profile",
+            "or"
+          ]
+        },
+        {
+          "label": "English proficiency",
+          "status": "unknown",
+          "reason": "Applicable proof of proficiency not supplied.",
+          "refs": [
+            "profile"
+          ]
+        }
+      ],
+      "axes": {
+        "academic": {
+          "level": 3,
+          "reason": "Engineering quantitative foundations support the application.",
+          "refs": [
+            "profile"
+          ]
+        },
+        "technical": {
+          "level": 2,
+          "reason": "Simulation is relevant; no optimization project documented.",
+          "refs": [
+            "profile"
+          ]
+        },
+        "curriculum": {
+          "level": 2,
+          "reason": "Optimization is related, but less directly aligned with the ML goal.",
+          "refs": [
+            "profile",
+            "or"
+          ]
+        },
+        "preferences": {
+          "level": 3,
+          "reason": "No additional preference constraints.",
+          "refs": [
+            "profile"
+          ]
+        }
+      },
+      "benchmark": {
+        "position": "unknown",
+        "quality": "none",
+        "reason": "No directly comparable official benchmark in this fixture.",
+        "refs": []
+      }
+    }
+  ]
+}

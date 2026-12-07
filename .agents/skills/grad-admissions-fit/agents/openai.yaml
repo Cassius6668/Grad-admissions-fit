@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grad Admissions Fit | 留学定校·项目匹配"
+  short_description: "Rank graduate programs using official evidence and a repeatable rubric"
+  default_prompt: "Use $grad-admissions-fit to scan one university for graduate programs that fit my background."
