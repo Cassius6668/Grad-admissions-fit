@@ -81,15 +81,21 @@ Include the main official sources.
 
 **目标院校：** 佐治亚理工（Georgia Tech），Fall 2027 线下硕士。
 
-**申请人背景（虚构）：** 机械工程本科，GPA 3.66/4.00，修过微积分、线性代数和概率，使用过 Python、C++，做过数值仿真和医学图像分类项目。读研想做计算建模和应用机器学习。示例假定标化和语言材料满足所列项目要求。
+**申请人背景（虚构）：** 机械工程本科，GPA 3.66/4.00，学过微积分、线性代数和概率，使用过 Python、C++，做过数值仿真和医学图像分类项目。最想转向计算机或应用机器学习，也愿意考虑工业工程；机械是兴趣较低、但仍愿意去读的备选。假定已满足表中项目的硬性申请要求。
 
-| 项目 / Program | 档位 / Tier | 估计录取概率 / Estimated chance |
-| --- | --- | --- |
-| MS Computational Science and Engineering | 冲刺 / Reach | 20–40% |
-| MS Analytics | 冲刺 / Reach | 15–30% |
-| MS Operations Research | 冲刺（暂定） / Provisional reach | 暂无可靠估计 / Not enough evidence |
+下表借用真实项目名，**意向、档位和概率均为虚构演示，不代表佐治亚理工的实际录取难度**。项目名称可查[学校官方硕士目录](https://www.gatech.edu/academics/masters-degree-programs)。
 
-**免责声明：** 上表的数字和判断仅演示输出格式，并非对佐治亚理工的实际估计。正式报告里的概率是在满足申请要求前提下、根据公开证据给出的个人判断区间，**不是学校公布的整体录取率，也不是录取保证**。官方证据不足时宁可不报数字，社媒案例不能充当录取率或个人概率依据。
+| 项目 / Program | 个人意向 / Interest | 申请档位 / Tier | 估计录取概率 / Estimated chance |
+| --- | --- | --- | --- |
+| MS Computer Science | 高 / High | 彩票 / Lottery | 5–20% |
+| MS Computational Science and Engineering | 高 / High | 冲刺 / Reach | 20–40% |
+| MS Analytics | 高 / High | 冲刺 / Reach | 15–30% |
+| MS Industrial Engineering | 中 / Medium | 匹配 / Match | 45–65% |
+| MS Mechanical Engineering | 低 / Low | 保底 / Safety | 70–85% |
+
+**怎么用：** 意向看「我想不想去」，档位看「录取有多难」。示例申请人可以把计算机当作高意向冲刺组合的一部分，用工业工程补充匹配选项，机械则只在拿到录取也愿意去读时才算保底。交通工程本科也可以按这个思路，把运筹学、工业工程、信息系统、数据科学和计算机放在一起比较，再分别看意向和难度。
+
+**免责声明：** 正式报告中的个人录取概率是依据公开证据给出的估计，**不是学校公布的整体录取率，也不是录取保证**。没有可靠依据时写「暂无可靠估计」。
 
 ### Reproduce / 复算与测试
 
