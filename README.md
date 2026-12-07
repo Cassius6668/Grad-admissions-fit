@@ -8,9 +8,8 @@
 
 ### What you get / 你会拿到什么
 
-- **A university-wide search within your scope.** 从官方目录和院系页面找同方向、相邻方向和容易漏掉的跨院项目，说明为什么纳入或排除。
-- **A shortlist you can act on.** 项目、保底／匹配／冲刺／彩票，以及根据公开证据估计的个人录取概率。没有可靠依据就标「暂无可靠估计」。
-- **A decision you can revisit.** 固定评分口径；同一份证据快照可复算。保存两次输入，即可对比项目增减、评分依据和档位变化。
+1. **找到这所学校适合你的项目。** 根据你的成绩单、简历和目标方向，筛查学校的官方项目目录，列出申请范围内符合你背景的项目，说明它们为什么适合你，以及有没有先修课等硬门槛。<br>Find programs at your target university that fit your background and goals, including options you might have missed.
+2. **知道哪些值得申、哪些值得冲。** 结合学校公布的要求和公开录取数据，把项目分成**保底、匹配、冲刺、彩票**，帮你决定申请名额怎么分配。有可靠依据时给出个人录取概率区间，资料不足就直说。<br>Build your shortlist by sorting programs into safety, match, reach, and lottery tiers, with estimated admission chances when the evidence supports them.
 
 ### Quick start / 快速开始
 
