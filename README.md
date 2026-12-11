@@ -4,7 +4,7 @@
 
 想申一所学校，却不知道该选哪些项目？附上成绩单和简历，告诉 Codex 你的目标院校。它会根据你的课程、成绩和经历，从学校官网筛出值得考虑的项目。
 
-**[Quick start / 快速开始](#quick-start--快速开始)** · **[Georgia Tech demo / 示例](#sample-output--示例)** · **[Scoring rubric / 评分口径](.agents/skills/grad-admissions-fit/references/rubric.md)**
+**[Quick start / 快速开始](#quick-start--快速开始)** · **[Penn demo / 示例](#sample-output--示例)** · **[Scoring rubric / 评分口径](.agents/skills/grad-admissions-fit/references/rubric.md)**
 
 ### What you get / 你会拿到什么
 
@@ -32,7 +32,7 @@ Clone or download this repository and open its root in Codex. Codex discovers th
 ```text
 用 $grad-admissions-fit 评估我适合申请这所大学的哪些项目，并先阅读附件。
 
-目标院校：[学校全名，例如 Georgia Tech]
+目标院校：[学校全名，例如 University of Pennsylvania]
 入学季及范围：[例如 Fall 2027，线下硕士]
 目标方向及限制：[方向、职业目标；预算／学制等硬性限制，没有则写无]
 
@@ -57,7 +57,7 @@ Clone or download this repository and open its root in Codex. Codex discovers th
 Use $grad-admissions-fit to find suitable programs at this university.
 Read the attached materials first.
 
-Target university: [full name, e.g. Georgia Tech]
+Target university: [full name, e.g. University of Pennsylvania]
 Intake and scope: [e.g. Fall 2027, on-campus master's]
 Target fields and constraints: [interests, career goals, budget or duration limits]
 
@@ -79,21 +79,20 @@ Include the main official sources.
 
 ### Sample output / 示例
 
-**目标院校：** 佐治亚理工（Georgia Tech），Fall 2027 线下硕士。
+**目标院校：** 宾夕法尼亚大学（Penn），Fall 2027 线下工科硕士。这里只展示四个项目，不是全校盘点或同时投递建议。
 
-**申请人背景（虚构）：** 机械工程本科，GPA 3.66/4.00，学过微积分、线性代数和概率，使用过 Python、C++，做过数值仿真和医学图像分类项目。最想转向计算机或应用机器学习，也愿意考虑工业工程；机械是兴趣较低、但仍愿意去读的备选。假定已满足表中项目的硬性申请要求。
+**申请人背景（虚构）：** 机械工程本科，GPA 3.78/4.00；微积分、线性代数、概率统计和数值方法成绩较强。用 Python、C++ 做过生产排程优化和有限元仿真；另做过一次医学图像分类，缺少独立数据管道项目，没系统修过操作系统或算法。最想转应用机器学习，也愿意读优化与科学计算。示例假定已满足硬性申请要求。
 
-下表借用真实项目名，**意向、档位和概率均为虚构演示，不代表佐治亚理工的实际录取难度**。项目名称可查[学校官方硕士目录](https://www.gatech.edu/academics/masters-degree-programs)。
+下表的**课程方向来自 Penn 官网，档位和概率是针对虚构画像的演示值，不是 Penn 的录取数据，也不是四个项目的通用难度排序**。
 
 | 项目 / Program | 个人意向 / Interest | 申请档位 / Tier | 估计录取概率 / Estimated chance |
 | --- | --- | --- | --- |
-| MS Computer Science | 高 / High | 彩票 / Lottery | 5–20% |
-| MS Computational Science and Engineering | 高 / High | 冲刺 / Reach | 20–40% |
-| MS Analytics | 高 / High | 冲刺 / Reach | 15–30% |
-| MS Industrial Engineering | 中 / Medium | 匹配 / Match | 45–65% |
-| MS Mechanical Engineering | 低 / Low | 保底 / Safety | 70–85% |
+| [MSE in Systems Engineering](https://catalog.upenn.edu/graduate/programs/systems-engineering-mse/) | 中 / Medium | 匹配 / Match | 粗估示例：35–60% |
+| [MSE in Scientific Computing](https://catalog.upenn.edu/graduate/programs/scientific-computing-mse/) | 中 / Medium | 匹配 / Match | 粗估示例：35–60% |
+| [MSE in Data Science（线下）](https://catalog.upenn.edu/graduate/programs/data-science-mse/) | 高 / High | 冲刺 / Reach | 粗估示例：15–40% |
+| [MSE in Computer & Information Science](https://catalog.upenn.edu/graduate/programs/computer-information-science-mse/) | 高 / High | 彩票 / Lottery | 粗估示例：5–25% |
 
-**怎么用：** 意向看「我想不想去」，档位看「录取有多难」。示例申请人可以把计算机当作高意向冲刺组合的一部分，用工业工程补充匹配选项，机械则只在拿到录取也愿意去读时才算保底。交通工程本科也可以按这个思路，把运筹学、工业工程、信息系统、数据科学和计算机放在一起比较，再分别看意向和难度。
+**为什么这样分：** Systems Engineering 看系统建模和优化，排程项目能证明相关准备；Scientific Computing 看数值方法、仿真和计算，有限元项目更能说明能力，两者可以同为匹配。Data Science 也有统计和编程基础，但图像分类不足以充分展示大规模数据处理能力；CIS 则明确期望本科计算机基础，应用经历不能直接弥补算法和系统课程的缺口。这里没有保底，不为了凑档硬加一个。若只留两个名额，可以在两个匹配项中选更想读的一个，再决定要不要用另一个名额冲 Data Science。
 
 **免责声明：** 个人录取概率是结合申请背景与项目证据给出的判断，**不是学校公布的整体录取率，也不是录取保证**。只有缺少会改变判断的关键信息时才暂不估计，并说明具体缺什么。
 
@@ -104,7 +103,7 @@ python3 .agents/skills/grad-admissions-fit/scripts/score.py examples/georgia-tec
 python3 -m unittest discover -s tests -v
 ```
 
-The [regression fixture](examples/georgia-tech.json) leaves some applicant requirements unverified and does not generate the mock percentages above. To audit a changed recommendation, run `compare.py` from the same scripts folder with the previous and current JSON files. Keep both files in an ignored local directory such as `private/`.
+The [regression fixture](examples/georgia-tech.json) exercises unresolved requirements; it is not an admissions recommendation and is separate from the Penn demo. To audit a changed recommendation, run `compare.py` from the same scripts folder with the previous and current JSON files. Keep both files in an ignored local directory such as `private/`.
 
 The agent still interprets the applicant and the sources. The offline scorer makes validation, calculation, ranking, and rating rules repeatable **for the same inputs**; it cannot guarantee that independent research runs find the same facts. Report stale or conflicting sources via GitHub Issues using public URLs and a synthetic profile.
 
