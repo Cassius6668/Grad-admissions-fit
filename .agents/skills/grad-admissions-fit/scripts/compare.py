@@ -29,7 +29,7 @@ def evaluate_changes(previous, current):
         a, b = old_input[pid], new_input[pid]
         changes = {}
         used_sources = set()
-        for field in ("name", "gates", "axes", "benchmark", "admission_estimate"):
+        for field in ("name", "gates", "axes", "benchmark", "outlook", "admission_estimate"):
             if field == "name":
                 if a[field] != b[field]:
                     changes[field] = ["display name"]
@@ -40,6 +40,8 @@ def evaluate_changes(previous, current):
                 first, second = ({"position": p[field]} for p in (a, b))
             elif field == "admission_estimate":
                 first, second = ({"range": p[field]} if p.get(field) else {} for p in (a, b))
+            elif field == "outlook":
+                first, second = ({"tier": p[field]} if p.get(field) else {} for p in (a, b))
             else:
                 first, second = a[field], b[field]
             for key in sorted(first.keys() | second.keys()):

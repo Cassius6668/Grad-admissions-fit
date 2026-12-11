@@ -8,9 +8,10 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-VERSION = "1.1"
+VERSION = "1.2"
 WEIGHTS = {"academic": 35, "technical": 30, "curriculum": 25, "preferences": 10}
 KINDS = {"official-rule", "official-cohort", "official-admit-rate", "applicant", "community"}
+TIERS = {"high-reach", "reach", "match", "safety"}
 
 
 def require(ok, message):
@@ -39,8 +40,8 @@ def refs(record, sources, label):
 
 def evaluate(program, sources):
     fields = "id name gates axes benchmark"
-    if isinstance(program, dict) and "admission_estimate" in program:
-        fields += " admission_estimate"
+    if isinstance(program, dict):
+        fields += "".join(f" {key}" for key in ("outlook", "admission_estimate") if key in program)
     obj(program, fields, "program")
     pid = program["id"]
     nonempty(pid, "program.id")
@@ -89,6 +90,15 @@ def evaluate(program, sources):
             f"{pid}: a known benchmark needs official cohort and applicant evidence")
     require("community" not in kinds, f"{pid}: community evidence cannot set the benchmark")
 
+    outlook = program.get("outlook")
+    if outlook is not None:
+        obj(outlook, "tier reason refs", f"{pid}.outlook")
+        outlook_kinds = refs(outlook, sources, f"{pid}.outlook")
+        require(isinstance(outlook["tier"], str) and outlook["tier"] in TIERS,
+                f"{pid}: invalid outlook tier")
+        require({"official-rule", "applicant"} <= outlook_kinds,
+                f"{pid}: outlook needs official program evidence and applicant evidence")
+
     core = [levels["academic"], levels["technical"]]
     major_gap = any(level is not None and level <= 1 for level in core)
     ready = all(level is not None and level >= 3 for level in core)
@@ -96,8 +106,11 @@ def evaluate(program, sources):
         tier, confidence = "not-eligible", "high"
     elif eligibility == "unverified":
         tier, confidence = "eligibility-pending", "low"
+    elif outlook is not None:
+        tier = outlook["tier"]
+        confidence = "moderate" if quality == "detailed" and pos != "unknown" else "low"
     elif pos == "unknown":
-        tier, confidence = ("provisional-high-reach" if major_gap else "provisional-reach"), "low"
+        tier, confidence = "assessment-pending", "low"
     else:
         if pos == "well-below" or major_gap:
             tier = "high-reach"
@@ -116,13 +129,18 @@ def evaluate(program, sources):
         require(type(low) is int and type(high) is int and 0 < low < high < 100
                 and low % 5 == high % 5 == 0 and high - low >= 15,
                 f"{pid}: estimate needs a broad interval on 5-point percentage boundaries")
-        require(eligibility == "eligible" and pos != "unknown" and quality == "detailed",
-                f"{pid}: estimate needs verified eligibility and a detailed comparison")
-        require({"official-admit-rate", "applicant"} <= kinds and "community" not in kinds,
-                f"{pid}: estimate needs applicant evidence and an official admit-rate anchor, not community")
+        require(eligibility == "eligible", f"{pid}: estimate needs verified eligibility")
+        require("applicant" in kinds and ("official-admit-rate" in kinds or
+                outlook is not None and "official-rule" in kinds),
+                f"{pid}: estimate needs applicant evidence plus an official admit-rate anchor or an evidence-backed outlook and official program evidence")
         probability = {"low": low, "high": high}
-        if tier == "match" and pos == "above" and low >= 70:
+        if outlook is None and tier == "match" and pos == "above" and low >= 70:
             tier = "safety"
+
+    if tier == "safety":
+        require(ready and pos == "above" and quality == "detailed" and
+                probability is not None and probability["low"] >= 70,
+                f"{pid}: safety needs strong readiness, detailed above-cohort evidence and a supported range")
 
     return {
         "id": pid, "name": program["name"], "eligibility": eligibility,

@@ -48,6 +48,15 @@ class ScoringTests(unittest.TestCase):
             "refs": ["profile", "rate"],
         }
 
+    def outlook(self, tier="match", index=0):
+        program = self.case["programs"][index]
+        rule = next(ref for ref in program["gates"][0]["refs"] if ref != "profile")
+        program["outlook"] = {
+            "tier": tier, "reason": "Synthetic comparison of this program and applicant",
+            "refs": ["profile", rule],
+        }
+        return rule
+
     def test_personal_estimate_is_optional_and_not_derived_from_fit(self):
         self.assertIsNone(self.evaluated()["admission_probability_percent"])
         self.make_eligible()
@@ -79,6 +88,55 @@ class ScoringTests(unittest.TestCase):
         self.benchmark()
         self.assertEqual(self.evaluated()["tier"], "match")
 
+    def test_sparse_data_allows_match_and_personal_estimate(self):
+        self.make_eligible()
+        rule = self.outlook()
+        self.program["admission_estimate"] = {
+            "low": 35, "high": 65, "reason": "Synthetic low-confidence interval",
+            "refs": ["profile", rule],
+        }
+        result = self.evaluated()
+        self.assertEqual(result["tier"], "match")
+        self.assertEqual(result["confidence"], "low")
+        self.assertEqual(result["admission_probability_percent"], {"low": 35, "high": 65})
+
+    def test_tiers_do_not_depend_on_sibling_programs(self):
+        self.make_eligible()
+        self.outlook()
+        sibling = copy.deepcopy(self.program)
+        sibling.update(id="second-route", name="Second route")
+        self.case["programs"] = [self.program, sibling]
+        self.assertEqual([p["tier"] for p in scorer.score(self.case)["programs"]], ["match", "match"])
+        sibling["outlook"]["tier"] = "reach"
+        self.assertEqual([p["tier"] for p in scorer.score(self.case)["programs"]], ["match", "reach"])
+        self.program["outlook"]["tier"] = "reach"
+        self.assertEqual([p["tier"] for p in scorer.score(self.case)["programs"]], ["reach", "reach"])
+
+    def test_outlook_cannot_bypass_an_unresolved_or_unmet_gate(self):
+        self.make_eligible()
+        self.outlook()
+        self.program["gates"][0]["status"] = "unknown"
+        self.assertEqual(self.evaluated()["tier"], "eligibility-pending")
+        self.program["gates"][0]["status"] = "unmet"
+        self.assertEqual(self.evaluated()["tier"], "not-eligible")
+
+    def test_outlook_needs_official_and_applicant_evidence(self):
+        self.make_eligible()
+        self.outlook()
+        self.community()
+        self.program["outlook"]["refs"] = ["profile", "post"]
+        with self.assertRaisesRegex(ValueError, "outlook needs official program evidence"):
+            self.evaluated()
+
+    def test_sparse_evidence_does_not_support_safety(self):
+        self.make_eligible()
+        rule = self.outlook("safety")
+        self.program["admission_estimate"] = {
+            "low": 70, "high": 90, "reason": "Unsupported safety", "refs": ["profile", rule],
+        }
+        with self.assertRaisesRegex(ValueError, "safety needs"):
+            self.evaluated()
+
     def test_demo_snapshot(self):
         programs = scorer.score(self.case)["programs"]
         self.assertEqual(
@@ -107,9 +165,9 @@ class ScoringTests(unittest.TestCase):
         self.program["axes"]["academic"]["level"] = None
         self.assertEqual(self.evaluated()["fit"], {"low": 55, "high": 90})
 
-    def test_eligibility_does_not_imply_match(self):
+    def test_missing_outlook_does_not_imply_match_or_reach(self):
         self.make_eligible()
-        self.assertEqual(self.evaluated()["tier"], "provisional-reach")
+        self.assertEqual(self.evaluated()["tier"], "assessment-pending")
 
     def test_match_needs_detailed_evidence_and_readiness(self):
         self.make_eligible()

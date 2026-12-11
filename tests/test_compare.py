@@ -38,7 +38,7 @@ class SnapshotTests(unittest.TestCase):
         change = result["program_changes"][0]
         self.assertEqual(change["input_fields_changed"], {"gates": ["English proficiency"]})
         self.assertEqual(change["before"]["tier"], "eligibility-pending")
-        self.assertEqual(change["after"]["tier"], "provisional-reach")
+        self.assertEqual(change["after"]["tier"], "assessment-pending")
         self.assertEqual(change["before"]["fit"], change["after"]["fit"])
 
     def test_reordering_has_no_difference(self):
@@ -76,6 +76,19 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(change["input_fields_changed"], {"admission_estimate": ["range"]})
         self.assertIsNone(change["before"]["admission_probability_percent"])
         self.assertEqual(change["after"]["admission_probability_percent"], {"low": 20, "high": 40})
+
+    def test_tracks_program_specific_outlook(self):
+        for case in (self.old, self.new):
+            case["programs"][0]["gates"][0].update(status="met", refs=["profile", "cseapply"])
+        self.new["programs"][0]["outlook"] = {
+            "tier": "match", "reason": "Synthetic comparison", "refs": ["profile", "cseapply"],
+        }
+        run = self.compare()
+        self.assertEqual(run.returncode, 0, run.stderr)
+        change = json.loads(run.stdout)["program_changes"][0]
+        self.assertEqual(change["input_fields_changed"], {"outlook": ["tier"]})
+        self.assertEqual(change["before"]["tier"], "assessment-pending")
+        self.assertEqual(change["after"]["tier"], "match")
 
     def test_different_intakes_are_not_compared(self):
         self.new["intake"] = "Spring 2028"

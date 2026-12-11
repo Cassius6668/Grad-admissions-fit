@@ -9,7 +9,7 @@
 ### What you get / 你会拿到什么
 
 1. **找到这所学校适合你的项目。** 根据你的成绩单、简历和目标方向，筛查学校的官方项目目录，列出申请范围内符合你背景的项目，说明它们为什么适合你，以及有没有先修课等硬门槛。<br>Find programs at your target university that fit your background and goals, including options you might have missed.
-2. **知道哪些值得申、哪些值得冲。** 结合学校公布的要求和公开录取数据，把项目分成**保底、匹配、冲刺、彩票**，帮你决定申请名额怎么分配。有可靠依据时给出个人录取概率区间，资料不足就直说。<br>Build your shortlist by sorting programs into safety, match, reach, and lottery tiers, with estimated admission chances when the evidence supports them.
+2. **知道哪些值得申、哪些值得冲。** 逐个项目判断：它本身有多难录，你的背景在它的申请池里有多强。给出**保底、匹配、冲刺或彩票**和个人录取概率区间。没有公开录取率也可以结合证据给宽区间，标注「粗估」。同校不必凑齐档位；没有匹配项目就直说。<br>Compare your profile with each program's own admissions pool. Get a tier and an estimated personal range, including broader rough estimates where official rates are unpublished but the program and your profile can be assessed.
 
 ### Quick start / 快速开始
 
@@ -95,7 +95,7 @@ Include the main official sources.
 
 **怎么用：** 意向看「我想不想去」，档位看「录取有多难」。示例申请人可以把计算机当作高意向冲刺组合的一部分，用工业工程补充匹配选项，机械则只在拿到录取也愿意去读时才算保底。交通工程本科也可以按这个思路，把运筹学、工业工程、信息系统、数据科学和计算机放在一起比较，再分别看意向和难度。
 
-**免责声明：** 正式报告中的个人录取概率是依据公开证据给出的估计，**不是学校公布的整体录取率，也不是录取保证**。没有可靠依据时写「暂无可靠估计」。
+**免责声明：** 个人录取概率是结合申请背景与项目证据给出的判断，**不是学校公布的整体录取率，也不是录取保证**。只有缺少会改变判断的关键信息时才暂不估计，并说明具体缺什么。
 
 ### Reproduce / 复算与测试
 
